@@ -97,12 +97,12 @@ export default function Home() {
         className="w-full h-1/6 min-h-32 fixed bottom-0 left-0 bg-black z-20"
       >
         <div className="w-full h-1/2 bg-zinc-900 text-white flex flex-nowrap overflow-y-hidden overflow-x-scroll [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <div className="w-1/7 max-md:w-1/2 py-1 px-2 shrink-0">
-            <div className="opacity-50 border-b-2 border-gray-500">
+          <div className="w-max py-1 px-2 shrink-0">
+            <div className="opacity-50 border-b-2 border-gray-500 whitespace-nowrap">
               <span className="text-xl max-md:text-xs">JR東日本線</span>
               <span className="text-xs">からの</span>
             </div>
-            <div className="opacity-75">
+            <div className="opacity-75 whitespace-nowrap">
               <p className="text-2xl">振替路線 1 / 2</p>
             </div>
           </div>

@@ -6,6 +6,8 @@ import { MapDisplay } from "./components/map";
 import { FAB } from "./components/fab";
 import { useState, useEffect } from "react";
 
+const FOOTER_HEIGHT = "max(100dvh / 6, 8rem)";
+
 export default function Home() {
   const [fabState, setFabState] = useState(false);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
@@ -39,7 +41,7 @@ export default function Home() {
   return (
     <div
       className="w-screen md:w-full md:min-w-7xl aspect-video overflow-hidden"
-      style={{ height: "calc(100dvh - max(100dvh / 6, 8rem))" }}
+      style={{ height: `calc(100dvh - ${FOOTER_HEIGHT})` }}
     >
       <div className="flex h-full">
         <FAB state={fabState} onClick={handleFabClick} />
@@ -93,8 +95,11 @@ export default function Home() {
       </div>
 
       <animated.footer
-        style={isLargeScreen ? {} : { ...springs }}
-        className="w-full h-1/6 min-h-32 fixed bottom-0 left-0 bg-black z-20"
+        style={{
+          height: FOOTER_HEIGHT,
+          ...(isLargeScreen ? {} : springs),
+        }}
+        className="w-full fixed bottom-0 left-0 bg-black z-20"
       >
         <div className="w-full h-1/2 bg-zinc-900 text-white flex flex-nowrap overflow-y-hidden overflow-x-scroll [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <div className="w-max py-1 px-2 shrink-0">

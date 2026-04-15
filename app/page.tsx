@@ -37,14 +37,17 @@ export default function Home() {
   };
 
   return (
-    <div className="w-screen h-dvh md:w-full md:h-full md:min-w-7xl md:min-h-180 aspect-video overflow-hidden">
+    <div
+      className="w-screen md:w-full md:min-w-7xl aspect-video overflow-hidden"
+      style={{ height: "calc(100dvh - max(100dvh / 6, 8rem))" }}
+    >
       <div className="flex h-full">
         <FAB state={fabState} onClick={handleFabClick} />
         <animated.aside
           style={isLargeScreen ? {} : { ...springs }}
-          className="w-screen h-screen bg-white md:w-1/4 flex shadow-xl z-10 md:h-full"
+          className="w-screen h-full bg-white md:w-1/4 flex shadow-xl z-10"
         >
-          <div className="w-1/8 h-full p-1 bg-linear-to-b from-green-500 to-green-800 flex flex-col justify-end pb-[10cqi]">
+          <div className="w-1/8 h-full p-1 bg-linear-to-b from-green-500 to-green-800 flex flex-col justify-end pb-2">
             <p className="text-white text-xl font-bold -mb-4">1</p>
             <p className="text-white text-4xl self-center rotate-45">/</p>
             <p className="text-white text-xl font-bold self-end -mt-4">2</p>
@@ -94,13 +97,13 @@ export default function Home() {
         className="w-full h-1/6 min-h-32 fixed bottom-0 left-0 bg-black z-20"
       >
         <div className="w-full h-1/2 bg-zinc-900 text-white flex flex-nowrap overflow-y-hidden overflow-x-scroll [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <div className="w-1/7 max-md:w-1/2 py-1 px-2 shrink-0">
-            <div className="opacity-50 border-b-2 border-gray-500">
-              <span className="text-xl max-md:text-xs">JR東日本線</span>
+          <div className="w-1/7 max-md:w-1/2 py-1 px-2 shrink-0 flex flex-col justify-center min-w-0">
+            <div className="opacity-50 border-b-2 border-gray-500 leading-tight">
+              <span className="text-base max-md:text-xs">JR東日本線</span>
               <span className="text-xs">からの</span>
             </div>
-            <div className="opacity-75">
-              <p className="text-2xl">振替路線 1 / 2</p>
+            <div className="opacity-75 leading-tight">
+              <p className="text-lg max-md:text-sm whitespace-nowrap">振替路線 1 / 2</p>
             </div>
           </div>
           <div className="py-2 bg-zinc-800 flex items-center w-1/6 max-lg:w-1/3 shrink-0">
